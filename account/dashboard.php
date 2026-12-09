@@ -12,20 +12,23 @@ if (
 }
 $customerName = $_SESSION["user_name"];
 
+if (empty($_SESSION["customer_logout_token"])) {
+    $_SESSION["customer_logout_token"] = bin2hex(random_bytes(32));
+}
+
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="../assets/css/account.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>My Dashboard | Green Mart</title>
-<link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="../assets/css/account.css">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/account.css">
 </head>
 
 <body class="account-page">
@@ -60,9 +63,21 @@ $customerName = $_SESSION["user_name"];
             </nav>
 
             <div class="sidebar-bottom">
-                <a href="logout.php" class="logout-link">
-                    <span>↪</span> Logout
-                </a>
+                <form action="logout.php" method="POST">
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="<?php echo htmlspecialchars(
+            $_SESSION["customer_logout_token"],
+            ENT_QUOTES,
+            "UTF-8"
+        ); ?>"
+    >
+
+    <button type="submit" class="logout-link">
+        Logout
+    </button>
+</form>
             </div>
 
         </aside>
