@@ -1,4 +1,3 @@
-
 <?php
 $pageTitle = "Green Mart | Fresh Groceries";
 ?>
@@ -29,7 +28,6 @@ try {
     $stmt->execute();
 
     $products = $stmt->fetchAll();
-
 } catch (PDOException $e) {
     error_log($e->getMessage());
     $products = [];
@@ -44,6 +42,7 @@ try {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <link rel="stylesheet" href="assets/css/style.css">
     <meta charset="UTF-8">
@@ -51,13 +50,12 @@ try {
 
     <meta
         name="description"
-        content="Discover fresh groceries, fruits and vegetables at Green Mart."
-    >
+        content="Discover fresh groceries, fruits and vegetables at Green Mart.">
 
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
 
 
-    
+
 </head>
 
 <body>
@@ -82,8 +80,7 @@ try {
                     class="icon-button"
                     type="button"
                     aria-label="Search (coming soon)"
-                    title="Search coming soon"
-                >
+                    title="Search coming soon">
                     &#128269;
                 </button>
 
@@ -91,8 +88,7 @@ try {
                     class="icon-button"
                     href="#products"
                     aria-label="View products"
-                    title="View products"
-                >
+                    title="View products">
                     &#128722;
                 </a>
             </div>
@@ -125,17 +121,18 @@ try {
                 </div>
 
                 <div class="hero-image">
-                    <!-- Add your grocery photo here later. -->
-                    <div class="image-placeholder">
-                        Your grocery image goes here
-                    </div>
+                    <img
+                        src="assets/images/hero-grocery.webp"
+                        alt="Fresh vegetables, herbs and healthy groceries">
                 </div>
 
             </div>
         </section>
+
         
 <!-- Product Categories -->
 <section class="content-section container" id="categories">
+
     <div class="section-heading">
         <p class="eyebrow">EXPLORE OUR STORE</p>
         <h2>Shop by Category</h2>
@@ -143,90 +140,108 @@ try {
     </div>
 
     <div class="category-grid">
+
         <a class="category-card" href="#products">
             <img src="assets/images/fruits.png" alt="Fresh fruits">
-            <h3>Fresh Fruits</h3>
+            <div class="category-card-info">
+                <h3>Fruits</h3>
+                <span class="category-arrow" aria-hidden="true">→</span>
+            </div>
+        </a>
+
+        <a class="category-card" href="#products">
+            <img src="assets/images/meat.png" alt="Fresh meat">
+            <div class="category-card-info">
+                <h3>Meat</h3>
+                <span class="category-arrow" aria-hidden="true">→</span>
+            </div>
         </a>
 
         <a class="category-card" href="#products">
             <img src="assets/images/vegetables.png" alt="Fresh vegetables">
-            <h3>Fresh Vegetables</h3>
+            <div class="category-card-info">
+                <h3>Vegetables</h3>
+                <span class="category-arrow" aria-hidden="true">→</span>
+            </div>
         </a>
 
         <a class="category-card" href="#products">
-            <img src="assets/images/milk.png" alt="Milk and dairy products">
-            <h3>Dairy Products</h3>
+            <img src="assets/images/fish.png" alt="Fresh fish">
+            <div class="category-card-info">
+                <h3>Fish</h3>
+                <span class="category-arrow" aria-hidden="true">→</span>
+            </div>
         </a>
+
     </div>
 </section>
 
 
-       
 
-<section class="content-section container" id="products">
 
-    <div class="section-heading">
-        <p class="eyebrow">OUR SELECTION</p>
-        <h2>Featured Products</h2>
-        <p>Fresh choices for your everyday shopping.</p>
-    </div>
+        <section class="content-section container" id="products">
 
-    <div class="product-grid">
+            <div class="section-heading">
+                <p class="eyebrow">OUR SELECTION</p>
+                <h2>Featured Products</h2>
+                <p>Fresh choices for your everyday shopping.</p>
+            </div>
 
-        <?php if (!empty($products)): ?>
+            <div class="product-grid">
 
-            <?php foreach ($products as $product): ?>
+                <?php if (!empty($products)): ?>
 
-                <article class="product-card">
+                    <?php foreach ($products as $product): ?>
 
-                    <img
-                        src="<?php echo htmlspecialchars($product['image'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
-                        alt="<?php echo htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8'); ?>"
-                    >
+                        <article class="product-card">
 
-                    <div class="product-info">
+                            <img
+                                src="<?php echo htmlspecialchars($product['image'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+                                alt="<?php echo htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8'); ?>">
 
-                        <p class="product-category">
-                            <?php echo htmlspecialchars($product['category_name'], ENT_QUOTES, 'UTF-8'); ?>
-                        </p>
+                            <div class="product-info">
 
-                        <h3>
-                            <?php echo htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8'); ?>
-                        </h3>
+                                <p class="product-category">
+                                    <?php echo htmlspecialchars($product['category_name'], ENT_QUOTES, 'UTF-8'); ?>
+                                </p>
 
-                        <p class="product-price">
-                            Rs. <?php echo number_format((float) $product['price'], 2); ?>
-                        </p>
+                                <h3>
+                                    <?php echo htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8'); ?>
+                                </h3>
 
-                        <?php if ((int) $product['stock_quantity'] > 0): ?>
+                                <p class="product-price">
+                                    Rs. <?php echo number_format((float) $product['price'], 2); ?>
+                                </p>
 
-                            <button class="btn" type="button" disabled>
-                                Add to Cart — Coming Soon
-                            </button>
+                                <?php if ((int) $product['stock_quantity'] > 0): ?>
 
-                        <?php else: ?>
+                                    <button class="btn" type="button" disabled>
+                                        Add to Cart — Coming Soon
+                                    </button>
 
-                            <button class="btn" type="button" disabled>
-                                Out of Stock
-                            </button>
+                                <?php else: ?>
 
-                        <?php endif; ?>
+                                    <button class="btn" type="button" disabled>
+                                        Out of Stock
+                                    </button>
 
-                    </div>
+                                <?php endif; ?>
 
-                </article>
+                            </div>
 
-            <?php endforeach; ?>
+                        </article>
 
-        <?php else: ?>
+                    <?php endforeach; ?>
 
-            <p>No products are currently available.</p>
+                <?php else: ?>
 
-        <?php endif; ?>
+                    <p>No products are currently available.</p>
 
-    </div>
+                <?php endif; ?>
 
-</section>
+            </div>
+
+        </section>
 
 
         <section class="content-section container" id="about">
@@ -244,4 +259,5 @@ try {
     </footer>
 
 </body>
+
 </html>
