@@ -129,75 +129,117 @@ try {
             </div>
         </section>
 
-        
-<!-- Product Categories -->
-<section class="content-section container" id="categories">
 
-    <div class="section-heading">
-        <p class="eyebrow">EXPLORE OUR STORE</p>
-        <h2>Shop by Category</h2>
-        <p>Find the everyday essentials you need.</p>
-    </div>
-
-    <div class="category-grid">
-
-        <a class="category-card" href="#products">
-            <img src="assets/images/fruits.png" alt="Fresh fruits">
-            <div class="category-card-info">
-                <h3>Fruits</h3>
-                <span class="category-arrow" aria-hidden="true">→</span>
-            </div>
-        </a>
-
-        <a class="category-card" href="#products">
-            <img src="assets/images/meat.png" alt="Fresh meat">
-            <div class="category-card-info">
-                <h3>Meat</h3>
-                <span class="category-arrow" aria-hidden="true">→</span>
-            </div>
-        </a>
-
-        <a class="category-card" href="#products">
-            <img src="assets/images/vegetables.png" alt="Fresh vegetables">
-            <div class="category-card-info">
-                <h3>Vegetables</h3>
-                <span class="category-arrow" aria-hidden="true">→</span>
-            </div>
-        </a>
-
-        <a class="category-card" href="#products">
-            <img src="assets/images/fish.png" alt="Fresh fish">
-            <div class="category-card-info">
-                <h3>Fish</h3>
-                <span class="category-arrow" aria-hidden="true">→</span>
-            </div>
-        </a>
-
-    </div>
-</section>
-
-
-
-
-        <section class="content-section container" id="products">
+        <!-- Product Categories -->
+        <section class="content-section container" id="categories">
 
             <div class="section-heading">
-                <p class="eyebrow">OUR SELECTION</p>
-                <h2>Featured Products</h2>
+                <p class="eyebrow">EXPLORE OUR STORE</p>
+                <h2>Shop by Category</h2>
+                <p>Find the everyday essentials you need.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <a class="category-card" href="#products">
+                    <img src="assets/images/fruits.png" alt="Fresh fruits">
+                    <div class="category-card-info">
+                        <h3>Fruits</h3>
+                        <span class="category-arrow" aria-hidden="true">→</span>
+                    </div>
+                </a>
+
+                <a class="category-card" href="#products">
+                    <img src="assets/images/meat.png" alt="Fresh meat">
+                    <div class="category-card-info">
+                        <h3>Meat</h3>
+                        <span class="category-arrow" aria-hidden="true">→</span>
+                    </div>
+                </a>
+
+                <a class="category-card" href="#products">
+                    <img src="assets/images/vegetables.png" alt="Fresh vegetables">
+                    <div class="category-card-info">
+                        <h3>Vegetables</h3>
+                        <span class="category-arrow" aria-hidden="true">→</span>
+                    </div>
+                </a>
+
+                <a class="category-card" href="#products">
+                    <img src="assets/images/fish.png" alt="Fresh fish">
+                    <div class="category-card-info">
+                        <h3>Fish</h3>
+                        <span class="category-arrow" aria-hidden="true">→</span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+        <section class="content-section container" id="products">
+            <div class="section-heading">
+                <p class="eyebrow">THE GROCERY AISLE</p>
+                <h2>Fresh groceries</h2>
                 <p>Fresh choices for your everyday shopping.</p>
             </div>
 
-            <div class="product-grid">
+            <!-- Category Filters -->
+            <div class="product-filters" aria-label="Filter products by category">
+                <button class="filter-button is-active"
+                    type="button"
+                    data-filter="all"
+                    aria-pressed="true">
+                    All groceries
+                </button>
+
+                <button class="filter-button"
+                    type="button"
+                    data-filter="fresh fruits"
+                    aria-pressed="false">
+                    Fruits
+                </button>
+
+                <button class="filter-button"
+                    type="button"
+                    data-filter="meat"
+                    aria-pressed="false">
+                    Meat
+                </button>
+
+                <button class="filter-button"
+                    type="button"
+                    data-filter="fresh vegetables"
+                    aria-pressed="false">
+                    Vegetables
+                </button>
+
+                <button class="filter-button"
+                    type="button"
+                    data-filter="fish"
+                    aria-pressed="false">
+                    Fish
+                </button>
+            </div>
+
+            <p class="product-count" id="productCount">
+                <?php echo count($products); ?> products
+            </p>
+
+            <div class="product-grid" id="productGrid">
 
                 <?php if (!empty($products)): ?>
 
                     <?php foreach ($products as $product): ?>
 
-                        <article class="product-card">
+                        <article
+                            class="product-card"
+                            data-category="<?php echo htmlspecialchars(strtolower(trim($product['category_name'])), ENT_QUOTES, 'UTF-8'); ?>">
 
-                            <img
-                                src="<?php echo htmlspecialchars($product['image'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
-                                alt="<?php echo htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <div class="product-image">
+                                <img
+                                    src="<?php echo htmlspecialchars($product['image'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+                                    alt="<?php echo htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8'); ?>">
+
+                            </div>
 
                             <div class="product-info">
 
@@ -215,13 +257,13 @@ try {
 
                                 <?php if ((int) $product['stock_quantity'] > 0): ?>
 
-                                    <button class="btn" type="button" disabled>
+                                    <button class="btn product-action" type="button" disabled>
                                         Add to Cart — Coming Soon
                                     </button>
 
                                 <?php else: ?>
 
-                                    <button class="btn" type="button" disabled>
+                                    <button class="btn product-action" type="button" disabled>
                                         Out of Stock
                                     </button>
 
@@ -241,7 +283,12 @@ try {
 
             </div>
 
+            <p class="no-products-message" id="noProductsMessage" hidden>
+                No products found in this category.
+            </p>
+
         </section>
+
 
 
         <section class="content-section container" id="about">
@@ -258,6 +305,52 @@ try {
         </p>
     </footer>
 
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const filterButtons = document.querySelectorAll(".filter-button");
+            const productCards = document.querySelectorAll(".product-card");
+            const productCount = document.getElementById("productCount");
+            const noProductsMessage = document.getElementById("noProductsMessage");
+
+            function filterProducts(selectedCategory) {
+                let visibleCount = 0;
+
+                productCards.forEach((card) => {
+                    const productCategory = card.dataset.category;
+
+                    const isVisible =
+                        selectedCategory === "all" ||
+                        productCategory === selectedCategory;
+
+                    card.hidden = !isVisible;
+
+                    if (isVisible) {
+                        visibleCount++;
+                    }
+                });
+
+                productCount.textContent =
+                    `${visibleCount} ${visibleCount === 1 ? "product" : "products"}`;
+
+                noProductsMessage.hidden = visibleCount !== 0;
+            }
+
+            filterButtons.forEach((button) => {
+                button.addEventListener("click", () => {
+                    filterButtons.forEach((item) => {
+                        item.classList.remove("is-active");
+                        item.setAttribute("aria-pressed", "false");
+                    });
+
+                    button.classList.add("is-active");
+                    button.setAttribute("aria-pressed", "true");
+
+                    filterProducts(button.dataset.filter);
+                });
+            });
+        });
+    </script>
 </body>
 
 </html>
