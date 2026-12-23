@@ -61,73 +61,108 @@ try {
 <body>
 
     <!-- Navigation -->
-    <header class="site-header">
-        <nav class="navbar container" aria-label="Main navigation">
+    <!-- Announcement Bar -->
+<div class="announcement-bar">
+    <p>Freshness at Your Doorstep 🌿</p>
+</div>
 
-            <a class="logo" href="index.php">
-                Green Mart<span>.</span>
+<!-- Main Header -->
+<header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+
+        <!-- Brand -->
+        <a class="logo" href="index.php" aria-label="Green Mart Home">
+            <span class="logo-icon">🌿</span>
+            <span class="logo-text">Green Mart<span class="logo-dot">.</span></span>
+        </a>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+            <li><a href="index.php" aria-current="page">Home</a></li>
+            <li><a href="#products">Shop</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#footer">Help</a></li>
+        </ul>
+
+        <!-- Navigation Actions -->
+        <div class="nav-actions">
+
+            <button class="icon-button"
+                type="button"
+                aria-label="Search (coming soon)"
+                title="Search coming soon">
+                &#128269;
+            </button>
+
+            <a class="icon-button"
+                href="login.php"
+                aria-label="My account"
+                title="My account">
+                &#128100;
             </a>
 
-            <ul class="nav-links">
-                <li><a href="index.php" aria-current="page">Home</a></li>
-                <li><a href="#categories">Categories</a></li>
-                <li><a href="#products">Products</a></li>
-                <li><a href="#about">About</a></li>
-            </ul>
+            <a class="icon-button"
+                href="#products"
+                aria-label="Wishlist (coming soon)"
+                title="Wishlist coming soon">
+                &#9825;
+            </a>
 
-            <div class="nav-actions">
-                <button
-                    class="icon-button"
-                    type="button"
-                    aria-label="Search (coming soon)"
-                    title="Search coming soon">
-                    &#128269;
-                </button>
+            <a class="icon-button"
+                href="#products"
+                aria-label="Shopping cart (coming soon)"
+                title="Shopping cart coming soon">
+                &#128722;
+            </a>
 
-                <a
-                    class="icon-button"
-                    href="#products"
-                    aria-label="View products"
-                    title="View products">
-                    &#128722;
-                </a>
-            </div>
+        </div>
 
-        </nav>
-    </header>
+    </nav>
+</header>
 
     <main>
 
-        <!-- Hero section -->
-        <section class="hero">
-            <div class="container hero-content">
+        <!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-content">
 
-                <div class="hero-text">
-                    <p class="eyebrow">FRESH &amp; NATURAL</p>
+        <div class="hero-text">
 
-                    <h1>
-                        Fresh groceries,<br>
-                        delivered with care.
-                    </h1>
+            <p class="hero-badge">🌿 Fresh &amp; Natural</p>
 
-                    <p class="hero-description">
-                        Discover fresh fruits, vegetables and everyday
-                        essentials for your home.
-                    </p>
+            <h1>
+                Fresh groceries<br>
+                for everyday<br>
+                cooking<span>.</span>
+            </h1>
 
-                    <a class="btn" href="#products">
-                        Explore Products
-                    </a>
-                </div>
+            <p class="hero-description">
+                From ripe fruits and crisp greens to quality cuts
+                and fresh fish, find everything you need for
+                your everyday cooking.
+            </p>
 
-                <div class="hero-image">
-                    <img
-                        src="assets/images/hero-grocery.webp"
-                        alt="Fresh vegetables, herbs and healthy groceries">
-                </div>
+            <div class="hero-actions">
+                <a class="btn" href="#products">
+                    Shop groceries &rarr;
+                </a>
 
+                <a class="btn btn-outline" href="#categories">
+                    Browse categories
+                </a>
             </div>
-        </section>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="assets/images/hero-grocery.webp"
+                alt="Fresh groceries and vegetables">
+        </div>
+
+    </div>
+</section>
 
 
         <!-- Product Categories -->
