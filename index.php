@@ -1,8 +1,13 @@
 <?php
-$pageTitle = "Green Mart | Fresh Groceries";
-?>
 
-<?php
+session_start();
+
+$pageTitle = "Green Mart | Fresh Groceries";
+
+// Generate CSRF token for cart actions.
+if (empty($_SESSION["cart_csrf_token"])) {
+    $_SESSION["cart_csrf_token"] = bin2hex(random_bytes(32));
+}
 
 require_once __DIR__ . "/includes/database.php";
 
@@ -62,107 +67,107 @@ try {
 
     <!-- Navigation -->
     <!-- Announcement Bar -->
-<div class="announcement-bar">
-    <p>Freshness at Your Doorstep 🌿</p>
-</div>
+    <div class="announcement-bar">
+        <p>Freshness at Your Doorstep 🌿</p>
+    </div>
 
-<!-- Main Header -->
-<header class="site-header">
-    <nav class="navbar container" aria-label="Main navigation">
+    <!-- Main Header -->
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
 
-        <!-- Brand -->
-        <a class="logo" href="index.php" aria-label="Green Mart Home">
-            <span class="logo-icon">🌿</span>
-            <span class="logo-text">Green Mart<span class="logo-dot">.</span></span>
-        </a>
-
-        <!-- Navigation Links -->
-        <ul class="nav-links">
-            <li><a href="index.php" aria-current="page">Home</a></li>
-            <li><a href="#products">Shop</a></li>
-            <li><a href="#categories">Categories</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#footer">Help</a></li>
-        </ul>
-
-        <!-- Navigation Actions -->
-        <div class="nav-actions">
-
-            <button class="icon-button"
-                type="button"
-                aria-label="Search (coming soon)"
-                title="Search coming soon">
-                &#128269;
-            </button>
-
-            <a class="icon-button"
-                href="login.php"
-                aria-label="My account"
-                title="My account">
-                &#128100;
+            <!-- Brand -->
+            <a class="logo" href="index.php" aria-label="Green Mart Home">
+                <span class="logo-icon">🌿</span>
+                <span class="logo-text">Green Mart<span class="logo-dot">.</span></span>
             </a>
 
-            <a class="icon-button"
-                href="#products"
-                aria-label="Wishlist (coming soon)"
-                title="Wishlist coming soon">
-                &#9825;
-            </a>
+            <!-- Navigation Links -->
+            <ul class="nav-links">
+                <li><a href="index.php" aria-current="page">Home</a></li>
+                <li><a href="#products">Shop</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#footer">Help</a></li>
+            </ul>
 
-            <a class="icon-button"
-                href="#products"
-                aria-label="Shopping cart (coming soon)"
-                title="Shopping cart coming soon">
-                &#128722;
-            </a>
+            <!-- Navigation Actions -->
+            <div class="nav-actions">
 
-        </div>
+                <button class="icon-button"
+                    type="button"
+                    aria-label="Search (coming soon)"
+                    title="Search coming soon">
+                    &#128269;
+                </button>
 
-    </nav>
-</header>
+                <a class="icon-button"
+                    href="login.php"
+                    aria-label="My account"
+                    title="My account">
+                    &#128100;
+                </a>
+
+                <a class="icon-button"
+                    href="#products"
+                    aria-label="Wishlist (coming soon)"
+                    title="Wishlist coming soon">
+                    &#9825;
+                </a>
+
+                <a class="icon-button"
+                    href="#products"
+                    aria-label="Shopping cart (coming soon)"
+                    title="Shopping cart coming soon">
+                    &#128722;
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
 
     <main>
 
         <!-- Hero Section -->
-<section class="hero">
-    <div class="container hero-content">
+        <section class="hero">
+            <div class="container hero-content">
 
-        <div class="hero-text">
+                <div class="hero-text">
 
-            <p class="hero-badge">🌿 Fresh &amp; Natural</p>
+                    <p class="hero-badge">🌿 Fresh &amp; Natural</p>
 
-            <h1>
-                Fresh groceries<br>
-                for everyday<br>
-                cooking<span>.</span>
-            </h1>
+                    <h1>
+                        Fresh groceries<br>
+                        for everyday<br>
+                        cooking<span>.</span>
+                    </h1>
 
-            <p class="hero-description">
-                From ripe fruits and crisp greens to quality cuts
-                and fresh fish, find everything you need for
-                your everyday cooking.
-            </p>
+                    <p class="hero-description">
+                        From ripe fruits and crisp greens to quality cuts
+                        and fresh fish, find everything you need for
+                        your everyday cooking.
+                    </p>
 
-            <div class="hero-actions">
-                <a class="btn" href="#products">
-                    Shop groceries &rarr;
-                </a>
+                    <div class="hero-actions">
+                        <a class="btn" href="#products">
+                            Shop groceries &rarr;
+                        </a>
 
-                <a class="btn btn-outline" href="#categories">
-                    Browse categories
-                </a>
+                        <a class="btn btn-outline" href="#categories">
+                            Browse categories
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="hero-image">
+                    <img
+                        src="assets/images/hero-grocery.webp"
+                        alt="Fresh groceries and vegetables">
+                </div>
+
             </div>
-
-        </div>
-
-        <div class="hero-image">
-            <img
-                src="assets/images/hero-grocery.webp"
-                alt="Fresh groceries and vegetables">
-        </div>
-
-    </div>
-</section>
+        </section>
 
 
         <!-- Product Categories -->
@@ -207,10 +212,26 @@ try {
                         <span class="category-arrow" aria-hidden="true">→</span>
                     </div>
                 </a>
-
             </div>
         </section>
+
+
         <section class="content-section container" id="products">
+            <?php if (!empty($_SESSION["cart_message"])): ?>
+
+                <p class="cart-message">
+                    <?php
+                    echo htmlspecialchars(
+                        $_SESSION["cart_message"],
+                        ENT_QUOTES,
+                        "UTF-8"
+                    );
+                    ?>
+                </p>
+
+                <?php unset($_SESSION["cart_message"]); ?>
+
+            <?php endif; ?>
             <div class="section-heading">
                 <p class="eyebrow">THE GROCERY AISLE</p>
                 <h2>Fresh groceries</h2>
@@ -292,9 +313,25 @@ try {
 
                                 <?php if ((int) $product['stock_quantity'] > 0): ?>
 
-                                    <button class="btn product-action" type="button" disabled>
-                                        Add to Cart — Coming Soon
-                                    </button>
+                                    <form action="cart/add.php" method="POST">
+                                        <input
+                                            type="hidden"
+                                            name="csrf_token"
+                                            value="<?php echo htmlspecialchars(
+                                                        $_SESSION["cart_csrf_token"],
+                                                        ENT_QUOTES,
+                                                        "UTF-8"
+                                                    ); ?>">
+
+                                        <input
+                                            type="hidden"
+                                            name="product_id"
+                                            value="<?php echo (int) $product['id']; ?>">
+
+                                        <button class="btn product-action" type="submit">
+                                            Add to Cart
+                                        </button>
+                                    </form>
 
                                 <?php else: ?>
 

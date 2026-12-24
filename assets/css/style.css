@@ -824,3 +824,255 @@ footer {
         width: 100%;
     }
 }
+
+
+/* ===== Shopping Cart ===== */
+
+.cart-page {
+    padding-top: 55px;
+    padding-bottom: 70px;
+    min-height: 65vh;
+}
+
+.cart-heading {
+    margin-bottom: 32px;
+}
+
+.cart-heading h1 {
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.cart-heading p {
+    color: var(--muted);
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.cart-products {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.cart-item-image {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+}
+
+.cart-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cart-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: #edf6ed;
+    border-radius: 10px;
+    font-size: 35px;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-details h2 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.cart-item-price {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.cart-item-total {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cart-stock-warning {
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.cart-summary {
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.cart-summary h2 {
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.cart-summary-row,
+.cart-summary-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+}
+
+.cart-summary-row {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.cart-summary-total {
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+    font-size: 17px;
+}
+
+.cart-summary-total strong {
+    color: var(--primary-dark);
+}
+
+.cart-continue {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.empty-cart {
+    padding: 65px 20px;
+    text-align: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.empty-cart-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.empty-cart h2 {
+    margin-bottom: 8px;
+}
+
+.empty-cart p {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+@media (max-width: 768px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-heading h1 {
+        font-size: 26px;
+    }
+
+    .cart-item {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .cart-item-image {
+        width: 75px;
+        height: 75px;
+    }
+
+    .cart-item-details h2 {
+        font-size: 15px;
+    }
+
+    .cart-item-total {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 420px) {
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .cart-item-total {
+        width: 100%;
+        text-align: right;
+    }
+}
+
+/* ===== Cart Quantity Controls ===== */
+
+.cart-quantity-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.cart-quantity-form label {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.cart-quantity-form input[type="number"] {
+    width: 65px;
+    padding: 7px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.cart-quantity-form .btn {
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+
+/* ===== Cart Remove Button ===== */
+
+.cart-remove-form {
+    margin-top: 8px;
+}
+
+.cart-remove-button {
+    padding: 5px 0;
+    border: none;
+    background: transparent;
+    color: #d63031;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cart-remove-button:hover {
+    color: #a71d1d;
+    text-decoration: underline;
+}
+
+.cart-message {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border: 1px solid #b7e4c7;
+    border-radius: 8px;
+    background: #eaf8ee;
+    color: #176f3c;
+}
